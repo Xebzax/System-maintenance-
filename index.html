@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — System Maintenance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#0B5FFF;--accent:#10B981;--muted:#6B7280;--dark:#111827;--bg:#ffffff;}
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:Inter;background:#fff;color:var(--dark);display:flex;}
+
+    /* SIDEBAR */
+    .sidebar{
+      width:250px;background:#f9fafb;height:100vh;border-right:1px solid #e5e7eb;
+      padding:26px 20px;position:fixed;left:0;top:0;
+    }
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:40px;}
+    .brand .icon{width:36px;height:48px;background:#111827;border-radius:8px;}
+    .brand .title{font-family:Poppins;font-weight:600;font-size:20px;}
+    .brand .title .blue{color:var(--primary);}
+    .brand .title .gray{color:var(--muted);font-size:14px;margin-left:6px;}
+
+    .menu{display:flex;flex-direction:column;gap:14px;}
+    .menu a{text-decoration:none;color:var(--dark);padding:10px 14px;border-radius:8px;font-size:15px;}
+    .menu a.active{background:var(--primary);color:#fff;font-weight:600;}
+
+    /* MAIN */
+    .main{margin-left:250px;padding:32px 40px;width:100%;}
+    h2{font-family:Poppins;font-size:26px;margin-bottom:22px;}
+
+    .section{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px;margin-bottom:26px;}
+    .section h3{margin-top:0;font-family:Poppins;font-size:20px;margin-bottom:16px;}
+
+    .item{display:flex;justify-content:space-between;align-items:center;
+      padding:14px 0;border-bottom:1px solid #f0f0f0;}
+    .item:last-child{border-bottom:none;}
+
+    .item label{font-size:16px;font-weight:600;}
+    .switch{
+      position:relative;width:48px;height:26px;background:#d1d5db;border-radius:20px;cursor:pointer;
+    }
+    .switch::after{
+      content:"";position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;
+      top:2px;left:2px;transition:.25s;
+    }
+    .switch.active{background:var(--primary);}
+    .switch.active::after{left:24px;}
+
+    .btn{
+      display:inline-block;background:var(--primary);color:#fff;padding:14px 24px;
+      border-radius:10px;font-weight:600;text-decoration:none;margin-top:18px;font-size:16px;
+    }
+
+    .action-list button{
+      background:var(--primary);color:#fff;padding:12px 18px;border:none;
+      border-radius:8px;font-weight:600;cursor:pointer;margin-right:12px;font-size:15px;
+    }
+    .action-list button.secondary{background:var(--accent);}
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="icon"></div>
+      <div class="title">mngti <span class="blue">apple</span> <span class="gray">ke</span></div>
+    </div>
+
+    <nav class="menu">
+      <a href="#">Dashboard</a>
+      <a href="#">Orders</a>
+      <a href="#">Products</a>
+      <a href="#">Customers</a>
+      <a href="#">Messages</a>
+      <a href="#">Reviews</a>
+      <a href="#">Settings</a>
+      <a href="#" class="active">System Maintenance</a>
+      <a href="#">Activity Log</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <h2>System Maintenance</h2>
+
+    <section class="section">
+      <h3>Maintenance Mode</h3>
+      <div class="item">
+        <label>Enable Maintenance Mode</label>
+        <div class="switch"></div>
+      </div>
+      <p style="color:var(--muted);margin-top:10px;">When enabled, customers will see a “Site Under Maintenance” message.</p>
+    </section>
+
+    <section class="section">
+      <h3>System Tools</h3>
+      <div class="action-list">
+        <button>Clear Cache</button>
+        <button>Rebuild Search Index</button>
+        <button>Optimize Database</button>
+        <button class="secondary">Security Scan</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Backup</h3>
+      <div class="action-list">
+        <button>Run Manual Backup</button>
+        <button class="secondary">Restore Backup</button>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
